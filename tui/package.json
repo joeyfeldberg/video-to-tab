@@ -1,0 +1,20 @@
+{
+  "name": "video-to-tab-tui",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "tui": "0.3.0"
+  },
+  "scripts": {
+    "start": "node app.ts",
+    "check": "tsc --noEmit",
+    "test": "node --test *.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "typescript": "5.9.3"
+  }
+}
