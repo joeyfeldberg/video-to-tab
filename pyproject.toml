@@ -1,0 +1,58 @@
+[project]
+name = "video-to-tab"
+version = "0.1.0"
+description = "Turn guitar performances into playable tablature"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "basic-pitch==0.4.0",
+    "librosa==0.11.0",
+    "mir-eval==0.8.2",
+    "numba==0.68.1",
+    "numpy==1.26.4",
+    "onnxruntime==1.32.0",
+    "pretty-midi==0.2.11.post0",
+    "pyguitarpro==0.11",
+    "requests==2.34.2",
+    "scipy==1.17.1",
+    "soundfile==0.14.0",
+    "yt-dlp[default]==2026.12.6",
+]
+
+[project.scripts]
+video-to-tab = "video_to_tab.__main__:main"
+
+[dependency-groups]
+dev = ["ruff==0.17.7"]
+
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["video_to_tab*"]
+
+[tool.setuptools.package-data]
+"video_to_tab.engine" = ["LICENSE", "UNLICENSE", "NOTICE"]
+
+[tool.uv]
+constraint-dependencies = ["resampy==0.4.3"]
+environments = ["sys_platform == 'darwin' and implementation_name == 'cpython'", "sys_platform == 'linux' and implementation_name == 'cpython'"]
+
+# The detector passes the bundled ONNX model to Basic Pitch. Its upstream
+# metadata requires a different inference runtime per OS and caps resampy.
+# Keep the audio dependencies and describe the ONNX configuration we exercise.
+[[tool.uv.dependency-metadata]]
+name = "basic-pitch"
+version = "0.4.0"
+requires-dist = [
+    "librosa>=0.8.0", "mir-eval>=0.6", "numpy>=1.18", "pretty-midi>=0.2.9",
+    "resampy>=0.2.2", "scikit-learn", "scipy>=1.4.1", "typing-extensions",
+    "onnxruntime",
+]
+
+[tool.ruff]
+target-version = "py311"
+extend-exclude = ["video-to-tab-output"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
