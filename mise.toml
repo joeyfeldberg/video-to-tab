@@ -1,0 +1,30 @@
+[tools]
+node = "lts"
+uv = "0.12.9"
+
+[tasks.setup]
+description = "Install locked Python and TUI dependencies"
+run = '''
+for tool in ffmpeg ffprobe ffplay; do
+  command -v "$tool" >/dev/null || { echo "Install FFmpeg and put $tool on PATH." >&2; exit 1; }
+done
+uv sync --locked
+npm ci --prefix tui
+'''
+
+[tasks.dev]
+description = "Launch the terminal app"
+run = "node tui/app.ts"
+
+[tasks.check]
+description = "Lint Python, type-check the TUI, and run fast tests"
+run = [
+  "uv run --locked ruff check .",
+  "npm --prefix tui run check",
+  "npm --prefix tui test",
+  "uv run --locked python -m unittest discover -s tests",
+]
+
+[tasks.smoke]
+description = "Transcribe the bundled recording and verify the exports offline"
+run = "uv run --locked python tests/smoke.py"

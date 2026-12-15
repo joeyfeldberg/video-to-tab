@@ -1,0 +1,14 @@
+name: Check
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: mise run setup
+      - run: mise run check
+      - run: uv build
+      - run: mise run smoke
