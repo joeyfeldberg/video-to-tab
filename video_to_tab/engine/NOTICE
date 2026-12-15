@@ -1,0 +1,6 @@
+This engine includes modified code from YT Guitar Tabs (yt-guitar-tabs).
+
+The pitch detector, fingering helpers, atomic JSON writer and Guitar Pro
+writer derive from runner/engine under the Unlicense (see UNLICENSE).
+The other upstream runner code and the synthetic recording at
+tests/fixtures/string-crossing.mp4 are covered by the MIT license (see LICENSE).
